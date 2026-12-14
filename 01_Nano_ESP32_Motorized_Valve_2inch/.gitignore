@@ -1,0 +1,4 @@
+# ห้ามอัปโหลดไฟล์ความลับขึ้น Git เด็ดขาด
+firmware/nano_esp32_watering/secrets.h
+.env
+.env.local

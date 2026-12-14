@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080">
+  <defs>
+    <style>
+      text { font-family: "Leelawadee UI", "Tahoma", "Segoe UI", sans-serif; }
+      .title { font-size: 27px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-size: 14.5px; fill: #dcfce7; }
+      .sec-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-title { font-size: 15.5px; font-weight: 700; fill: #ffffff; }
+      .box-title-dark { font-size: 14.5px; font-weight: 700; fill: #0f172a; }
+      .label { font-size: 13.5px; font-weight: 600; fill: #1e293b; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .pin { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .wire-lbl { font-size: 12.5px; font-weight: 700; }
+      .warn-title { font-size: 15px; font-weight: 700; fill: #991b1b; }
+      .warn-text { font-size: 13px; fill: #334155; }
+    </style>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="1080" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1600" height="86" fill="url(#hdrGrad)"/>
+  <text x="36" y="40" class="title">ผังการต่อวงจรและอุปกรณ์ — วาล์วหมุนไฟฟ้า 2 นิ้ว (AC 220 V) + ไฟ LED สถานะหน้างาน</text>
+  <text x="36" y="68" class="subtitle">แยกโซนไฟอ่อน DC 3.3V/5V ออกจากไฟบ้าน AC 220V ด้วยโมดูลรีเลย์ Optocoupler และเบรกเกอร์กันดูด RCBO 30mA</text>
+
+  <!-- Top Flow Overview Banner -->
+  <rect x="30" y="102" width="1540" height="90" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="50" y="126" class="sec-title" fill="#15803d">ภาพรวมการทำงานของระบบ (จากมือถือถึงวาล์วน้ำ 2 นิ้ว)</text>
+
+  <rect x="50" y="136" width="230" height="44" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="165" y="155" text-anchor="middle" class="label">1. มือถือเปิดหน้าเว็บ</text>
+  <text x="165" y="172" text-anchor="middle" class="sub">กดปุ่ม เปิดวาล์ว / ปิดวาล์ว</text>
+  <line x1="280" y1="158" x2="335" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <rect x="340" y="136" width="240" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="460" y="155" text-anchor="middle" class="label">2. Supabase (คลาวด์ฟรี)</text>
+  <text x="460" y="172" text-anchor="middle" class="sub">เก็บคำสั่งเปิด-ปิดและประวัติ</text>
+  <line x1="580" y1="158" x2="635" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <rect x="640" y="136" width="245" height="44" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="762" y="155" text-anchor="middle" class="label">3. เราเตอร์ Wi-Fi 2.4 GHz</text>
+  <text x="762" y="172" text-anchor="middle" class="sub">เชื่อมเน็ตให้บอร์ดที่ฟาร์ม</text>
+  <line x1="885" y1="158" x2="940" y2="158" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)"/>
+
+  <rect x="945" y="136" width="275" height="44" rx="8" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.5"/>
+  <text x="1082" y="155" text-anchor="middle" class="label">4. Nano ESP32 + รีเลย์ + LED</text>
+  <text x="1082" y="172" text-anchor="middle" class="sub">สั่งรีเลย์ 220V และโชว์ไฟเขียว/แดง</text>
+  <line x1="1220" y1="158" x2="1275" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <rect x="1280" y="136" width="270" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="1415" y="155" text-anchor="middle" class="label">5. วาล์วหมุน 2 นิ้ว (AC 220V)</text>
+  <text x="1415" y="172" text-anchor="middle" class="sub">หมุนเปิด-ปิดท่อ 2" อัตโนมัติ</text>
+
+  <!-- Main Circuit Container -->
+  <rect x="30" y="208" width="1540" height="660" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Zone 1 Background (Low Voltage DC) -->
+  <rect x="44" y="222" width="684" height="632" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+  <rect x="44" y="222" width="684" height="32" rx="10" fill="#0f766e"/>
+  <rect x="44" y="242" width="684" height="12" fill="#0f766e"/>
+  <text x="64" y="244" class="box-title">โซนที่ 1: ฝั่งไฟอ่อน DC (3.3 V / 5 V) — ปลอดภัย จับต้องได้</text>
+
+  <!-- Zone 2 Background (High Voltage AC 220V) -->
+  <rect x="742" y="222" width="814" height="632" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="742" y="222" width="814" height="32" rx="10" fill="#b91c1c"/>
+  <rect x="742" y="242" width="814" height="12" fill="#b91c1c"/>
+  <text x="762" y="244" class="box-title">โซนที่ 2: ฝั่งไฟบ้าน AC 220 V — อันตราย! ต้องผ่าน RCBO 30mA (ห้ามต่อ GND ร่วมกับโซน 1)</text>
+
+  <!-- Vertical Isolation Divider Line -->
+  <line x1="735" y1="222" x2="735" y2="854" stroke="#dc2626" stroke-width="3" stroke-dasharray="10,6"/>
+
+  <!-- ==================== WIRES (ZONE 1: LOW VOLTAGE DC) ==================== -->
+
+  <!-- USB-C 5V Adapter -> Nano ESP32 -->
+  <line x1="195" y1="342" x2="195" y2="395" stroke="#16a34a" stroke-width="5"/>
+  <rect x="206" y="352" width="136" height="32" rx="5" fill="#ffffff" stroke="#86efac"/>
+  <text x="274" y="366" text-anchor="middle" class="wire-lbl" fill="#15803d">สาย USB-C (5V)</text>
+  <text x="274" y="379" text-anchor="middle" font-size="11" fill="#166534">เลี้ยงบอร์ด &amp; รีเลย์</text>
+
+  <!-- Nano VBUS 5V (345,455) -> Relay VCC (585,455) -->
+  <line x1="345" y1="455" x2="585" y2="455" stroke="#dc2626" stroke-width="4"/>
+  <text x="465" y="445" text-anchor="middle" class="wire-lbl" fill="#b91c1c">ไฟเลี้ยงรีเลย์ 5 V (VBUS → VCC)</text>
+
+  <!-- Nano D5 (345,510) -> Relay IN (585,510) -->
+  <line x1="345" y1="510" x2="585" y2="510" stroke="#2563eb" stroke-width="4"/>
+  <text x="465" y="500" text-anchor="middle" class="wire-lbl" fill="#1d4ed8">สัญญาณคุม 3.3 V (D5 → IN)</text>
+
+  <!-- Nano GND (345,565) -> Relay GND (585,565) -->
+  <line x1="345" y1="565" x2="585" y2="565" stroke="#1e293b" stroke-width="4"/>
+  <text x="465" y="555" text-anchor="middle" class="wire-lbl" fill="#0f172a">กราวด์ฝั่ง DC (GND → GND)</text>
+
+  <!-- Nano Bottom Pins to Status LED Box -->
+  <!-- D6 (Green LED) x=130 -->
+  <line x1="130" y1="625" x2="130" y2="735" stroke="#16a34a" stroke-width="4"/>
+  <!-- Resistor 220-330 on D6 -->
+  <rect x="120" y="660" width="20" height="42" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="112" y="685" text-anchor="end" font-size="11.5" font-weight="700" fill="#92400e">220-330Ω</text>
+
+  <!-- D7 (Red LED) x=265 -->
+  <line x1="265" y1="625" x2="265" y2="735" stroke="#dc2626" stroke-width="4"/>
+  <!-- Resistor 220-330 on D7 -->
+  <rect x="255" y="660" width="20" height="42" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="247" y="685" text-anchor="end" font-size="11.5" font-weight="700" fill="#92400e">220-330Ω</text>
+
+  <!-- LED Common GND return to Nano GND bus at x=435, y=565 -->
+  <polyline points="130,785 130,810 435,810 435,565" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+  <line x1="265" y1="785" x2="265" y2="810" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="265" cy="810" r="4.5" fill="#1e293b"/>
+  <circle cx="435" cy="565" r="5.5" fill="#1e293b"/>
+  <text x="444" y="685" font-size="11.5" font-weight="700" fill="#0f172a">GND หลอด LED</text>
+
+  <!-- ==================== WIRES (ZONE 2: HIGH VOLTAGE AC 220V) ==================== -->
+
+  <!-- Relay NO (885, 455) -> Valve Open Wire (1190, 455) -->
+  <line x1="885" y1="455" x2="1190" y2="455" stroke="#ea580c" stroke-width="5"/>
+  <text x="1035" y="444" text-anchor="middle" class="wire-lbl" fill="#c2410c">สายเปิดวาล์ว (NO → Open)</text>
+
+  <!-- Relay NC (885, 510) -> Valve Close Wire (1190, 510) -->
+  <line x1="885" y1="510" x2="1190" y2="510" stroke="#7c3aed" stroke-width="5"/>
+  <text x="1035" y="499" text-anchor="middle" class="wire-lbl" fill="#6d28d9">สายปิดวาล์ว (NC → Close)*</text>
+
+  <!-- RCBO Live L Out (945, 700) -> Relay COM (885, 565) -->
+  <polyline points="945,700 945,565 885,565" fill="none" stroke="#dc2626" stroke-width="5"/>
+  <text x="956" y="640" class="wire-lbl" fill="#b91c1c">สาย L (มีไฟ 220V)</text>
+  <text x="956" y="656" font-size="11.5" fill="#991b1b">เข้าขา COM รีเลย์</text>
+
+  <!-- RCBO Neutral N Out (1115, 742) -> Valve Neutral N (1285, 650) -->
+  <polyline points="1115,742 1285,742 1285,650" fill="none" stroke="#0284c7" stroke-width="5"/>
+  <text x="1200" y="732" text-anchor="middle" class="wire-lbl" fill="#0369a1">สาย N (นิวทรัล)</text>
+
+  <!-- Ground PE (1115, 796) -> Valve PE (1425, 650) -->
+  <polyline points="1115,796 1425,796 1425,650" fill="none" stroke="#15803d" stroke-width="4.5" stroke-dasharray="10,5"/>
+  <text x="1310" y="786" text-anchor="middle" class="wire-lbl" fill="#15803d">สายดิน (PE ลงหลักดินจริง)</text>
+
+  <!-- ==================== COMPONENTS ==================== -->
+
+  <!-- 1. 5V USB-C Adapter -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="268" width="250" height="74" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+    <rect x="70" y="268" width="250" height="28" rx="10" fill="#16a34a"/>
+    <rect x="70" y="284" width="250" height="12" fill="#16a34a"/>
+    <text x="195" y="288" text-anchor="middle" class="box-title">อะแดปเตอร์ USB-C 5 V (2A)</text>
+    <text x="195" y="317" text-anchor="middle" class="label">เสียบปลั๊กหลังเบรกเกอร์ RCBO</text>
+    <text x="195" y="334" text-anchor="middle" class="sub">จ่ายไฟเลี้ยง Nano ESP32 ตลอด 24 ชม.</text>
+  </g>
+
+  <!-- 2. Arduino Nano ESP32 -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="395" width="280" height="230" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+    <rect x="65" y="395" width="280" height="36" rx="12" fill="#0f766e"/>
+    <rect x="65" y="416" width="280" height="15" fill="#0f766e"/>
+    <text x="205" y="419" text-anchor="middle" class="box-title">Arduino Nano ESP32</text>
+    <rect x="173" y="387" width="44" height="14" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+
+    <!-- Chip -->
+    <rect x="88" y="452" width="128" height="106" rx="6" fill="#0f172a"/>
+    <text x="152" y="492" text-anchor="middle" font-size="13.5" font-weight="700" fill="#38bdf8">ESP32-S3</text>
+    <text x="152" y="514" text-anchor="middle" font-size="11.5" fill="#94a3b8">Wi-Fi 2.4 GHz</text>
+    <text x="152" y="534" text-anchor="middle" font-size="11.5" fill="#4ade80">Logic 3.3 V</text>
+
+    <!-- Right Pin Badges -->
+    <rect x="275" y="442" width="70" height="26" rx="5" fill="#dc2626"/>
+    <text x="310" y="460" text-anchor="middle" class="pin">VBUS 5V</text>
+
+    <rect x="275" y="497" width="70" height="26" rx="5" fill="#2563eb"/>
+    <text x="310" y="515" text-anchor="middle" class="pin">ขา D5</text>
+
+    <rect x="275" y="552" width="70" height="26" rx="5" fill="#1e293b"/>
+    <text x="310" y="570" text-anchor="middle" class="pin">GND</text>
+
+    <!-- Bottom Pin Badges for Status LEDs -->
+    <rect x="98" y="599" width="64" height="26" rx="5" fill="#16a34a"/>
+    <text x="130" y="617" text-anchor="middle" class="pin">ขา D6</text>
+
+    <rect x="233" y="599" width="64" height="26" rx="5" fill="#dc2626"/>
+    <text x="265" y="617" text-anchor="middle" class="pin">ขา D7</text>
+  </g>
+
+  <!-- 3. On-Site Status LED Panel Box -->
+  <g filter="url(#shadow)">
+    <rect x="65" y="715" width="490" height="122" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect x="65" y="715" width="490" height="28" rx="10" fill="#1e293b"/>
+    <rect x="65" y="731" width="490" height="12" fill="#1e293b"/>
+    <text x="310" y="735" text-anchor="middle" class="box-title">ไฟ LED แสดงสถานะหน้าตู้ (ติดฝาตู้ • ไฟอ่อน 3.3V ปลอดภัย)</text>
+
+    <!-- Green LED -->
+    <circle cx="130" cy="772" r="18" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+    <circle cx="124" cy="766" r="5" fill="#bbf7d0"/>
+    <text x="130" y="828" text-anchor="middle" class="wire-lbl" fill="#15803d">เขียว = เปิดวาล์ว</text>
+
+    <!-- Red LED -->
+    <circle cx="265" cy="772" r="18" fill="#ef4444" stroke="#b91c1c" stroke-width="3"/>
+    <circle cx="259" cy="766" r="5" fill="#fecaca"/>
+    <text x="265" y="828" text-anchor="middle" class="wire-lbl" fill="#b91c1c">แดง = ปิดวาล์ว</text>
+
+    <!-- Status Guide inside LED box -->
+    <rect x="335" y="752" width="206" height="72" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="347" y="772" font-size="12" font-weight="700" fill="#15803d">● เขียวค้าง = น้ำไหล (เปิดอยู่)</text>
+    <text x="347" y="792" font-size="12" font-weight="700" fill="#b91c1c">● แดงค้าง = หยุดน้ำ (ปิดอยู่)</text>
+    <text x="347" y="812" font-size="12" font-weight="700" fill="#b45309">◌ แดงกะพริบ = Wi-Fi หลุด</text>
+  </g>
+
+  <!-- 4. Optocoupler Relay Module (Bridging Zone 1 & Zone 2) -->
+  <g filter="url(#shadow)">
+    <rect x="585" y="395" width="300" height="230" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="2.5"/>
+    <rect x="585" y="395" width="300" height="36" rx="12" fill="#4338ca"/>
+    <rect x="585" y="416" width="300" height="15" fill="#4338ca"/>
+    <text x="735" y="419" text-anchor="middle" class="box-title">โมดูลรีเลย์ 1 ช่อง (AC 250V 10A)</text>
+
+    <!-- Internal Isolation Barrier -->
+    <line x1="735" y1="431" x2="735" y2="590" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <rect x="668" y="486" width="134" height="50" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="735" y="508" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">Optocoupler</text>
+    <text x="735" y="525" text-anchor="middle" font-size="11" fill="#7f1d1d">แยกฉนวน DC / AC</text>
+
+    <!-- Left DC Terminals -->
+    <rect x="585" y="442" width="64" height="26" rx="5" fill="#dc2626"/>
+    <text x="617" y="460" text-anchor="middle" class="pin">VCC</text>
+
+    <rect x="585" y="497" width="64" height="26" rx="5" fill="#2563eb"/>
+    <text x="617" y="515" text-anchor="middle" class="pin">IN</text>
+
+    <rect x="585" y="552" width="64" height="26" rx="5" fill="#1e293b"/>
+    <text x="617" y="570" text-anchor="middle" class="pin">GND</text>
+
+    <!-- Right AC Terminals -->
+    <rect x="821" y="442" width="64" height="26" rx="5" fill="#ea580c"/>
+    <text x="853" y="460" text-anchor="middle" class="pin">NO</text>
+
+    <rect x="821" y="497" width="64" height="26" rx="5" fill="#7c3aed"/>
+    <text x="853" y="515" text-anchor="middle" class="pin">NC</text>
+
+    <rect x="821" y="552" width="64" height="26" rx="5" fill="#dc2626"/>
+    <text x="853" y="570" text-anchor="middle" class="pin">COM</text>
+
+    <text x="735" y="610" text-anchor="middle" font-size="11.5" fill="#4338ca" font-weight="700">รองรับ Trigger 3.3V (เช็กค่า RELAY_ACTIVE_HIGH)</text>
+  </g>
+
+  <!-- 5. AC 220V + RCBO 30mA Breaker -->
+  <g filter="url(#shadow)">
+    <rect x="765" y="700" width="350" height="137" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <rect x="765" y="700" width="350" height="32" rx="10" fill="#b91c1c"/>
+    <rect x="765" y="720" width="350" height="12" fill="#b91c1c"/>
+    <text x="940" y="722" text-anchor="middle" class="box-title">ไฟบ้าน AC 220 V + เบรกเกอร์กันดูด RCBO</text>
+
+    <text x="910" y="756" text-anchor="middle" class="label" fill="#991b1b">RCBO 6A–10A (ตัดไฟรั่ว 30 mA)</text>
+    <text x="910" y="776" text-anchor="middle" class="sub">ตัดไฟทันทีเมื่อไฟรั่วลงน้ำหรือลัดวงจร</text>
+    <text x="910" y="818" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">⚡ กดปุ่ม TEST เช็กเบรกเกอร์เดือนละครั้ง</text>
+
+    <!-- Output Badges -->
+    <rect x="918" y="684" width="54" height="22" rx="4" fill="#dc2626"/>
+    <text x="945" y="700" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">L ออก</text>
+
+    <rect x="1065" y="730" width="50" height="24" rx="4" fill="#0284c7"/>
+    <text x="1090" y="747" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">N ออก</text>
+
+    <rect x="1065" y="784" width="50" height="24" rx="4" fill="#15803d"/>
+    <text x="1090" y="801" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ดิน PE</text>
+  </g>
+
+  <!-- 6. 2-inch AC 220V Motorized Ball Valve -->
+  <g filter="url(#shadow)">
+    <rect x="1190" y="385" width="345" height="265" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+    <rect x="1190" y="385" width="345" height="38" rx="12" fill="#0369a1"/>
+    <rect x="1190" y="408" width="345" height="15" fill="#0369a1"/>
+    <text x="1362" y="410" text-anchor="middle" class="box-title">วาล์วหมุนไฟฟ้า 2 นิ้ว (AC 220 V)</text>
+    <text x="1362" y="440" text-anchor="middle" class="label" fill="#0369a1">ขนาด DN50 (Motorized Ball Valve)</text>
+
+    <!-- Left Input Badges -->
+    <rect x="1190" y="442" width="72" height="26" rx="5" fill="#ea580c"/>
+    <text x="1226" y="460" text-anchor="middle" class="pin">สายเปิด</text>
+
+    <rect x="1190" y="497" width="72" height="26" rx="5" fill="#7c3aed"/>
+    <text x="1226" y="515" text-anchor="middle" class="pin">สายปิด</text>
+
+    <!-- Bottom Input Badges -->
+    <rect x="1250" y="632" width="70" height="24" rx="4" fill="#0284c7"/>
+    <text x="1285" y="649" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">สายร่วม N</text>
+
+    <rect x="1390" y="632" width="70" height="24" rx="4" fill="#15803d"/>
+    <text x="1425" y="649" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">สายดิน PE</text>
+
+    <!-- Valve Actuator & 2-inch Pipe Graphic -->
+    <rect x="1335" y="454" width="94" height="48" rx="6" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+    <text x="1382" y="476" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">มอเตอร์ 220V</text>
+    <text x="1382" y="493" text-anchor="middle" font-size="10.5" fill="#e0f2fe">มีลิมิตสวิตช์ตัดเอง</text>
+    <rect x="1373" y="502" width="18" height="16" fill="#64748b"/>
+    <rect x="1302" y="518" width="160" height="28" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+    <circle cx="1382" cy="532" r="22" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+    <line x1="1367" y1="532" x2="1397" y2="532" stroke="#ffffff" stroke-width="6"/>
+
+    <!-- Water Flow -->
+    <line x1="1272" y1="566" x2="1498" y2="566" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <text x="1385" y="584" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">ท่อ 2" เข้า (ติดกรอง+ยูเนียน) → แปลงปลูก</text>
+
+    <!-- 2-wire vs 3-wire note -->
+    <rect x="1206" y="593" width="313" height="32" rx="6" fill="#f0f9ff" stroke="#bae6fd"/>
+    <text x="1362" y="613" text-anchor="middle" font-size="11.5" fill="#0c4a6e">*รุ่น 3 สายต่อครบ NO/NC/N | รุ่น 2 สายไม่ต้องต่อขา NC</text>
+  </g>
+
+  <!-- ==================== Bottom Safety Checklist Strip ==================== -->
+  <rect x="30" y="882" width="1540" height="174" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="882" width="1540" height="34" rx="12" fill="#fef2f2"/>
+  <rect x="30" y="902" width="1540" height="14" fill="#fef2f2"/>
+  <text x="50" y="905" class="warn-title">4 กฎเหล็กความปลอดภัยสำหรับวาล์วไฟบ้าน AC 220 V ขนาด 2 นิ้ว (ห้ามข้ามเด็ดขาด!)</text>
+
+  <!-- Card 1 -->
+  <rect x="50" y="928" width="355" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="66" y="950" class="label" fill="#b91c1c">1. ห้ามต่อกราวด์ DC กับ AC 220V ร่วมกัน</text>
+  <text x="66" y="972" class="warn-text">• โซนไฟอ่อน (Nano/LED) แยกขาดจาก 220V</text>
+  <text x="66" y="994" class="warn-text">• ห้ามใส่ไดโอด Flyback ในฝั่งไฟ AC 220V</text>
+  <text x="66" y="1016" class="warn-text">• ต้องผ่านเบรกเกอร์กันดูด RCBO 30mA เสมอ</text>
+
+  <!-- Card 2 -->
+  <rect x="425" y="928" width="355" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="441" y="950" class="label" fill="#1d4ed8">2. ทดสอบไฟอ่อน + LED ก่อนต่อ 220V</text>
+  <text x="441" y="972" class="warn-text">• เสียบเฉพาะ USB-C กดเปิด-ปิดจากมือถือ</text>
+  <text x="441" y="994" class="warn-text">• เช็กว่าไฟเขียว/แดงติดถูกและรีเลย์ดังคลิก</text>
+  <text x="441" y="1016" class="warn-text">• ถ้ารีเลย์กลับด้านให้แก้ RELAY_ACTIVE_HIGH</text>
+
+  <!-- Card 3 -->
+  <rect x="800" y="928" width="355" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="816" y="950" class="label" fill="#0369a1">3. รองรับน้ำหนักวาล์ว 2 นิ้วให้แข็งแรง</text>
+  <text x="816" y="972" class="warn-text">• วาล์ว 2" หนักมาก ต้องมีขายึดประกับรัดท่อ</text>
+  <text x="816" y="994" class="warn-text">• ใส่ยูเนียน 2" หัว-ท้าย และตะแกรงกรองหน้าวาล์ว</text>
+  <text x="816" y="1016" class="warn-text">• ทำหลังคากันฝนสาดหัวมอเตอร์ 220V</text>
+
+  <!-- Card 4 -->
+  <rect x="1175" y="928" width="375" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="1191" y="950" class="label" fill="#15803d">4. งานเดินสาย 220V ต้องได้มาตรฐาน</text>
+  <text x="1191" y="972" class="warn-text">• ใช้สาย VCT ฉนวน 2 ชั้น ร้อยในท่อกันน้ำ</text>
+  <text x="1191" y="994" class="warn-text">• ปิดเบรกเกอร์ RCBO ทุกครั้งก่อนจับสายไฟ</text>
+  <text x="1191" y="1016" class="warn-text">• หากไม่ชำนาญไฟบ้าน ควรให้ช่างไฟช่วยเข้าสาย</text>
+</svg>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ควบคุมวาล์วน้ำฟาร์ม — DreamFarm</title>
+  <style>
+    body { font: 17px/1.5 system-ui, -apple-system, sans-serif; max-width: 520px; margin: 1.5rem auto; padding: 0 1rem; color: #1f2937; background: #f9fafb; }
+    h1 { font-size: 1.5rem; margin-bottom: .5rem; color: #14532d; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.1rem; margin-bottom: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    input, button { font: inherit; padding: .75rem .85rem; margin: .35rem 0; width: 100%; box-sizing: border-box; border-radius: 8px; }
+    input { border: 1px solid #d1d5db; }
+    button { border: 0; font-weight: 600; cursor: pointer; color: #fff; }
+    .btn-open { background: #15803d; font-size: 1.1rem; padding: 1rem; }
+    .btn-open:hover { background: #166534; }
+    .btn-close { background: #dc2626; font-size: 1.1rem; padding: 1rem; }
+    .btn-close:hover { background: #b91c1c; }
+    .btn-login { background: #15803d; }
+    .btn-secondary { background: #4b5563; }
+    .btn-outline { background: #fff; color: #15803d; border: 1px solid #15803d; }
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .6rem 0; }
+    .status-box { text-align: center; padding: .9rem; border-radius: 10px; font-weight: 700; font-size: 1.1rem; margin-bottom: .8rem; }
+    .state-open { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .state-close { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .state-unknown { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
+    #msg { min-height: 1.6em; font-weight: 500; color: #1f2937; margin: .5rem 0; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; border-bottom: 1px solid #f3f4f6; font-size: .92rem; }
+    .history-item:last-child { border-bottom: 0; }
+    .badge { padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+    .st-pending, .st-applying { background: #fef3c7; color: #92400e; }
+    .st-done { background: #dcfce7; color: #166534; }
+    .st-expired, .st-failed, .st-superseded { background: #fee2e2; color: #991b1b; }
+    .user-bar { display: flex; justify-content: space-between; align-items: center; font-size: .9rem; color: #4b5563; margin-bottom: .6rem; }
+  </style>
+</head>
+<body>
+  <h1>🚰 ระบบควบคุมวาล์วน้ำ (DreamFarm)</h1>
+
+  <section id="login" class="card">
+    <h2 style="margin-top:0;font-size:1.1rem">เข้าสู่ระบบควบคุมวาล์ว</h2>
+    <input id="username" type="text" placeholder="อีเมล หรือ ชื่อผู้ใช้ (เช่น admin)" autocomplete="username">
+    <input id="password" type="password" placeholder="รหัสผ่าน" autocomplete="current-password">
+    <button id="loginBtn" class="btn-login">เข้าสู่ระบบ</button>
+  </section>
+
+  <section id="control" hidden>
+    <div class="card">
+      <div class="user-bar">
+        <span id="whoami">เข้าสู่ระบบแล้ว</span>
+        <button id="logoutBtn" class="btn-secondary" style="width:auto;padding:.3rem .75rem;font-size:.85rem;margin:0">ออกจากระบบ</button>
+      </div>
+
+      <div id="valveStatus" class="status-box state-unknown">สถานะวาล์ว: กำลังตรวจสอบ…</div>
+
+      <div class="btn-grid">
+        <button id="openBtn" class="btn-open">🟢 เปิดวาล์วน้ำ</button>
+        <button id="closeBtn" class="btn-close">🔴 ปิดวาล์วน้ำ</button>
+      </div>
+      <p style="font-size:.85rem;color:#6b7280;margin:.3rem 0 0">หลังกดปุ่ม บอร์ดจะหมุนวาล์วภายในประมาณ 10 วินาที</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem">
+        <strong>ประวัติการเปิด-ปิดล่าสุด</strong>
+        <button id="refreshBtn" class="btn-outline" style="width:auto;padding:.3rem .7rem;font-size:.85rem;margin:0">รีเฟรช</button>
+      </div>
+      <div id="history">ยังไม่มีข้อมูล</div>
+    </div>
+  </section>
+
+  <p id="msg" role="status"></p>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    // ====== แก้ไข 3 ค่านี้ก่อนอัปขึ้น GitHub Pages ======
+    const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const ALLOWED_EMAIL = 'YOUR_ALLOWED_EMAIL';
+    // ====================================================
+
+    // รหัส Bypass สำหรับเข้าใช้งาน/ทดสอบด่วน (ฝั่ง Edge Function ตรวจค่าเดียวกัน)
+    const BYPASS_USER = 'admin';
+    const BYPASS_PASS = '1234';
+    const BYPASS_STORAGE_KEY = 'dreamfarm_bypass_auth';
+
+    const API = `${SUPABASE_URL}/functions/v1/water`;
+    const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const $ = id => document.getElementById(id);
+    const msg = t => ($('msg').textContent = t);
+
+    const ACTION_LABEL = { open: '🟢 เปิดวาล์ว', close: '🔴 ปิดวาล์ว' };
+    const STATUS_LABEL = {
+      pending: 'รอเครื่องรับ',
+      applying: 'กำลังหมุนวาล์ว',
+      done: 'เสร็จสิ้น',
+      expired: 'หมดเวลา (เครื่องอาจออฟไลน์)',
+      failed: 'ผิดพลาด',
+      superseded: 'ถูกแทนที่ด้วยคำสั่งใหม่',
+    };
+
+    function getBypassAuth() {
+      return sessionStorage.getItem(BYPASS_STORAGE_KEY);
+    }
+
+    async function getAuthHeaders() {
+      const bypass = getBypassAuth();
+      if (bypass) return { 'x-bypass-auth': bypass };
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) return { 'Authorization': `Bearer ${session.access_token}` };
+      return null;
+    }
+
+    function renderValveState(state) {
+      const box = $('valveStatus');
+      box.classList.remove('state-open', 'state-close', 'state-unknown');
+      if (state === 'open') {
+        box.classList.add('state-open');
+        box.textContent = 'สถานะวาล์วปัจจุบัน: 🟢 เปิดอยู่ (น้ำไหล)';
+      } else if (state === 'close') {
+        box.classList.add('state-close');
+        box.textContent = 'สถานะวาล์วปัจจุบัน: 🔴 ปิดอยู่ (หยุดน้ำ)';
+      } else {
+        box.classList.add('state-unknown');
+        box.textContent = 'สถานะวาล์วปัจจุบัน: ยังไม่มีข้อมูล';
+      }
+    }
+
+    async function loadHistory() {
+      const headers = await getAuthHeaders();
+      if (!headers) return;
+      try {
+        const r = await fetch(API, { method: 'GET', headers });
+        const j = await r.json();
+        if (!r.ok) {
+          msg('โหลดสถานะไม่สำเร็จ: ' + (j.error || r.status));
+          return;
+        }
+        renderValveState(j.current_state);
+        const list = j.commands || [];
+        if (list.length === 0) {
+          $('history').textContent = 'ยังไม่มีประวัติการเปิด-ปิดวาล์ว';
+          return;
+        }
+        $('history').innerHTML = list.map(item => {
+          const t = new Date(item.created_at).toLocaleString('th-TH', { hour12: false });
+          const act = ACTION_LABEL[item.action] || item.action;
+          const label = STATUS_LABEL[item.status] || item.status;
+          return `<div class="history-item">
+            <div><strong>#${item.id}</strong> ${act}<br><small style="color:#6b7280">${t} • ${item.requested_by || ''}</small></div>
+            <span class="badge st-${item.status}">${label}</span>
+          </div>`;
+        }).join('');
+      } catch {
+        $('history').textContent = 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ (ตรวจ SUPABASE_URL)';
+      }
+    }
+
+    async function refresh() {
+      const bypass = getBypassAuth();
+      if (bypass) {
+        $('login').hidden = true;
+        $('control').hidden = false;
+        $('whoami').textContent = 'ผู้ใช้: admin (Bypass)';
+        loadHistory();
+        return;
+      }
+
+      const { data: { session } } = await sb.auth.getSession();
+      const ok = !!session && session.user.email?.toLowerCase() === ALLOWED_EMAIL.toLowerCase();
+      $('login').hidden = ok;
+      $('control').hidden = !ok;
+      if (ok) {
+        $('whoami').textContent = `ผู้ใช้: ${session.user.email}`;
+        loadHistory();
+      } else if (session) {
+        msg('บัญชีนี้ไม่มีสิทธิ์ควบคุมวาล์ว');
+      }
+    }
+
+    sb.auth.onAuthStateChange(() => refresh());
+    refresh();
+
+    $('loginBtn').onclick = async () => {
+      const u = $('username').value.trim();
+      const p = $('password').value;
+
+      // ตรวจสอบรหัส Bypass (admin / 1234)
+      if (u === BYPASS_USER && p === BYPASS_PASS) {
+        sessionStorage.setItem(BYPASS_STORAGE_KEY, `${u}:${p}`);
+        msg('เข้าสู่ระบบด้วยรหัส Bypass (admin) แล้ว');
+        await refresh();
+        return;
+      }
+
+      // เข้าสู่ระบบด้วยบัญชี Supabase Auth ปกติ
+      const { error } = await sb.auth.signInWithPassword({ email: u, password: p });
+      msg(error ? ('เข้าสู่ระบบไม่สำเร็จ: ' + error.message) : 'เข้าสู่ระบบแล้ว');
+      await refresh();
+    };
+
+    $('logoutBtn').onclick = async () => {
+      sessionStorage.removeItem(BYPASS_STORAGE_KEY);
+      await sb.auth.signOut();
+      msg('ออกจากระบบแล้ว');
+      await refresh();
+    };
+
+    $('refreshBtn').onclick = () => loadHistory();
+
+    async function sendValveCommand(action) {
+      const headers = await getAuthHeaders();
+      if (!headers) { msg('กรุณาเข้าสู่ระบบก่อน'); return; }
+      const text = action === 'open' ? 'เปิดวาล์วน้ำ' : 'ปิดวาล์วน้ำ';
+      msg(`กำลังส่งคำสั่ง${text}…`);
+      try {
+        const r = await fetch(API, {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action }),
+        });
+        const j = await r.json();
+        msg(r.ok ? `ส่งคำสั่ง #${j.id} (${text}) แล้ว — รอบอร์ดหมุนวาล์วภายใน ~10 วินาที` : ('ผิดพลาด: ' + (j.error || r.status)));
+        if (r.ok) {
+          loadHistory();
+          setTimeout(loadHistory, 12000);
+        }
+      } catch (e) {
+        msg('เชื่อมต่อไม่ได้: ' + e.message);
+      }
+    }
+
+    $('openBtn').onclick = () => sendValveCommand('open');
+    $('closeBtn').onclick = () => sendValveCommand('close');
+  </script>
+</body>
+</html>

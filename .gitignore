@@ -1,0 +1,6 @@
+# ห้ามอัปโหลดไฟล์ความลับขึ้น Git เด็ดขาด
+**/secrets.h
+.env
+.env.local
+.DS_Store
+Thumbs.db

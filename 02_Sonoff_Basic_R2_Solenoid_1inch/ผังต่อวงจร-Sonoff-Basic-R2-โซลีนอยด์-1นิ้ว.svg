@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 980" width="1600" height="980">
+  <defs>
+    <style>
+      text { font-family: "Leelawadee UI", "Tahoma", "Segoe UI", sans-serif; }
+      .title { font-size: 27px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-size: 14.5px; fill: #dcfce7; }
+      .sec-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .box-title { font-size: 15.5px; font-weight: 700; fill: #ffffff; }
+      .label { font-size: 13.5px; font-weight: 600; fill: #1e293b; }
+      .sub { font-size: 12.5px; fill: #475569; }
+      .pin { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .wire-lbl { font-size: 12.5px; font-weight: 700; }
+      .warn-title { font-size: 15px; font-weight: 700; fill: #991b1b; }
+      .warn-text { font-size: 13px; fill: #334155; }
+    </style>
+    <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1600" height="980" fill="#f8fafc"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1600" height="86" fill="url(#hdrGrad)"/>
+  <text x="36" y="40" class="title">ผังการต่อวงจรและอุปกรณ์ — Sonoff Basic R2 + โซลีนอยด์วาล์ว 1 นิ้ว (AC 220 V)</text>
+  <text x="36" y="68" class="subtitle">ชุดเริ่มต้นง่ายที่สุด ไม่ต้องเขียนโค้ด • สั่งเปิด-ปิดและตั้งเวลารดน้ำผ่านแอป eWeLink • ป้องกันไฟดูดด้วยเบรกเกอร์ RCBO 30 mA</text>
+
+  <!-- Top Flow Banner -->
+  <rect x="30" y="102" width="1540" height="90" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="50" y="126" class="sec-title" fill="#15803d">ภาพรวมการทำงาน (ติดตั้งง่ายใน 4 ขั้นตอน ไม่ต้องเขียนโปรแกรม)</text>
+
+  <rect x="50" y="136" width="320" height="44" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="210" y="155" text-anchor="middle" class="label">1. มือถือ (แอป eWeLink ฟรี)</text>
+  <text x="210" y="172" text-anchor="middle" class="sub">กดเปิด-ปิด / ตั้งเวลา / ตั้งปิดอัตโนมัติ</text>
+  <line x1="370" y1="158" x2="435" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <rect x="440" y="136" width="280" height="44" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="580" y="155" text-anchor="middle" class="label">2. เราเตอร์ Wi-Fi 2.4 GHz</text>
+  <text x="580" y="172" text-anchor="middle" class="sub">เชื่อมอินเทอร์เน็ตที่ฟาร์ม (ไม่รองรับ 5GHz)</text>
+  <line x1="720" y1="158" x2="785" y2="158" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)"/>
+
+  <rect x="790" y="136" width="320" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="950" y="155" text-anchor="middle" class="label">3. Sonoff Basic R2 (ในกล่อง IP65)</text>
+  <text x="950" y="172" text-anchor="middle" class="sub">รับคำสั่งจ่าย/ตัดไฟ 220V + มีปุ่มกดหน้าเครื่อง</text>
+  <line x1="1110" y1="158" x2="1175" y2="158" stroke="#64748b" stroke-width="2" marker-end="url(#arrowGray)"/>
+
+  <rect x="1180" y="136" width="370" height="44" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="1365" y="155" text-anchor="middle" class="label">4. โซลีนอยด์วาล์ว 1 นิ้ว AC 220 V (NC)</text>
+  <text x="1365" y="172" text-anchor="middle" class="sub">มีไฟเข้า = เปิดน้ำ | ตัดไฟ/ไฟดับ = ปิดน้ำทันที</text>
+
+  <!-- Main Circuit Area -->
+  <rect x="30" y="208" width="1540" height="552" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="52" y="238" class="sec-title">ผังการต่อสายไฟบ้าน AC 220 V (ต่อเรียงจากซ้ายไปขวา — ใช้สายไฟ VCT ฉนวน 2 ชั้น)</text>
+
+  <!-- Wire Legend -->
+  <g transform="translate(880, 218)">
+    <rect x="0" y="0" width="670" height="32" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <line x1="16" y1="16" x2="46" y2="16" stroke="#dc2626" stroke-width="4.5"/>
+    <text x="54" y="20" class="sub" fill="#991b1b" font-weight="700">สาย L (มีไฟเข้า)</text>
+
+    <line x1="172" y1="16" x2="202" y2="16" stroke="#ea580c" stroke-width="4.5"/>
+    <text x="210" y="20" class="sub" fill="#c2410c" font-weight="700">สาย L OUT (จ่ายวาล์ว)</text>
+
+    <line x1="365" y1="16" x2="395" y2="16" stroke="#0284c7" stroke-width="4.5"/>
+    <text x="403" y="20" class="sub" fill="#0369a1" font-weight="700">สาย N (นิวทรัล)</text>
+
+    <line x1="518" y1="16" x2="548" y2="16" stroke="#15803d" stroke-width="4" stroke-dasharray="7,4"/>
+    <text x="556" y="20" class="sub" fill="#15803d" font-weight="700">สายดิน (PE)</text>
+  </g>
+
+  <!-- IP65 Waterproof Box Outline around RCBO + Sonoff -->
+  <rect x="48" y="268" width="845" height="445" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="10,6"/>
+  <rect x="64" y="256" width="380" height="24" rx="5" fill="#475569"/>
+  <text x="254" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ติดตั้งภายในกล่องกันน้ำ IP65 (แนะนำฝาใส เห็นไฟ LED)</text>
+
+  <!-- ==================== WIRES ==================== -->
+
+  <!-- 1. RCBO L OUT (365, 420) -> Sonoff L IN (525, 420) -->
+  <line x1="365" y1="420" x2="525" y2="420" stroke="#dc2626" stroke-width="5"/>
+  <text x="445" y="408" text-anchor="middle" class="wire-lbl" fill="#b91c1c">สาย L (มีไฟ 220V)</text>
+
+  <!-- 2. RCBO N OUT (365, 505) -> Sonoff N IN (525, 505) -->
+  <line x1="365" y1="505" x2="525" y2="505" stroke="#0284c7" stroke-width="5"/>
+  <text x="445" y="493" text-anchor="middle" class="wire-lbl" fill="#0369a1">สาย N (นิวทรัล)</text>
+
+  <!-- 3. Sonoff L OUT (865, 420) -> Solenoid Coil 1 (1175, 420) -->
+  <line x1="865" y1="420" x2="1175" y2="420" stroke="#ea580c" stroke-width="5"/>
+  <text x="1020" y="408" text-anchor="middle" class="wire-lbl" fill="#c2410c">สาย L OUT → ขั้วคอยล์ 1</text>
+
+  <!-- 4. Sonoff N OUT (865, 505) -> Solenoid Coil 2 (1175, 505) -->
+  <line x1="865" y1="505" x2="1175" y2="505" stroke="#0284c7" stroke-width="5"/>
+  <text x="1020" y="527" text-anchor="middle" class="wire-lbl" fill="#0369a1">สาย N OUT → ขั้วคอยล์ 2 (สลับ 2 เส้นนี้ได้)</text>
+
+  <!-- 5. RC Snubber across L OUT (y=420) and N OUT (y=505) at x=1020 -->
+  <line x1="1020" y1="420" x2="1020" y2="440" stroke="#64748b" stroke-width="3" stroke-dasharray="4,3"/>
+  <rect x="968" y="440" width="104" height="44" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="1020" y="459" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">RC Snubber</text>
+  <text x="1020" y="475" text-anchor="middle" font-size="10.5" fill="#a16207">(เสริม-แนะนำ)</text>
+  <line x1="1020" y1="484" x2="1020" y2="505" stroke="#64748b" stroke-width="3" stroke-dasharray="4,3"/>
+  <circle cx="1020" cy="420" r="5" fill="#ea580c"/>
+  <circle cx="1020" cy="505" r="5" fill="#0284c7"/>
+
+  <!-- RC Snubber Callout Box Above -->
+  <rect x="910" y="295" width="230" height="72" rx="8" fill="#fefce8" stroke="#facc15" stroke-width="1.5"/>
+  <text x="1025" y="316" text-anchor="middle" class="wire-lbl" fill="#854d0e">เคล็ดลับหน้างาน: RC Snubber</text>
+  <text x="1025" y="335" text-anchor="middle" font-size="12" fill="#713f12">ช่วยซับไฟกระชากตอนปิดโซลีนอยด์</text>
+  <text x="1025" y="353" text-anchor="middle" font-size="12" fill="#713f12">กัน Sonoff รีบูตหรือหลุด Wi-Fi</text>
+
+  <!-- 6. Ground PE Wire along bottom (y=670) from RCBO/Ground Bar to Solenoid PE -->
+  <polyline points="220,595 220,670 1365,670 1365,602" fill="none" stroke="#15803d" stroke-width="4.5" stroke-dasharray="10,5"/>
+  <text x="790" y="658" text-anchor="middle" class="wire-lbl" fill="#15803d">สายดิน PE (สีเขียว-เหลือง) ต่อจากหลักดินไปยังขั้วดินของโซลีนอยด์วาล์ว (ถ้ามี)</text>
+
+  <!-- ==================== COMPONENTS ==================== -->
+
+  <!-- Component 1: AC 220V + RCBO 30mA -->
+  <g filter="url(#shadow)">
+    <rect x="75" y="340" width="290" height="255" rx="12" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+    <rect x="75" y="340" width="290" height="36" rx="12" fill="#b91c1c"/>
+    <rect x="75" y="362" width="290" height="14" fill="#b91c1c"/>
+    <text x="220" y="364" text-anchor="middle" class="box-title">ไฟบ้าน 220V + เบรกเกอร์ RCBO</text>
+
+    <text x="200" y="400" text-anchor="middle" class="label" fill="#991b1b">RCBO 6A–10A (30 mA)</text>
+    <text x="200" y="422" text-anchor="middle" class="sub">ตัดไฟทันทีเมื่อไฟรั่วลงน้ำ</text>
+
+    <!-- Breaker Toggle Graphic -->
+    <rect x="145" y="440" width="110" height="68" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="165" y="454" width="38" height="22" rx="3" fill="#dc2626"/>
+    <text x="184" y="469" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">ON</text>
+    <rect x="212" y="454" width="32" height="22" rx="3" fill="#eab308"/>
+    <text x="228" y="469" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">TEST</text>
+    <text x="200" y="497" text-anchor="middle" font-size="11" fill="#475569">กันดูด 30 mA</text>
+
+    <text x="200" y="538" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">⚡ ปิดเบรกเกอร์ก่อนจับสายทุกครั้ง</text>
+
+    <!-- Output Terminal Badges -->
+    <rect x="303" y="407" width="62" height="26" rx="5" fill="#dc2626"/>
+    <text x="334" y="425" text-anchor="middle" class="pin">L ออก</text>
+
+    <rect x="303" y="492" width="62" height="26" rx="5" fill="#0284c7"/>
+    <text x="334" y="510" text-anchor="middle" class="pin">N ออก</text>
+
+    <!-- Ground Terminal Bottom -->
+    <rect x="180" y="572" width="80" height="24" rx="4" fill="#15803d"/>
+    <text x="220" y="589" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">หลักดิน PE</text>
+  </g>
+
+  <!-- Component 2: Sonoff Basic R2 -->
+  <g filter="url(#shadow)">
+    <rect x="525" y="340" width="340" height="255" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <rect x="525" y="340" width="340" height="36" rx="14" fill="#1d4ed8"/>
+    <rect x="525" y="362" width="340" height="14" fill="#1d4ed8"/>
+    <text x="695" y="364" text-anchor="middle" class="box-title">Sonoff Basic R2 (Wi-Fi 2.4 GHz)</text>
+
+    <!-- INPUT / OUTPUT Headers -->
+    <text x="588" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">ไฟเข้า (INPUT)</text>
+    <text x="802" y="396" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2410c">ไฟออก (OUTPUT)</text>
+
+    <!-- Left INPUT Terminals -->
+    <rect x="525" y="407" width="62" height="26" rx="5" fill="#dc2626"/>
+    <text x="556" y="425" text-anchor="middle" class="pin">L IN</text>
+
+    <rect x="525" y="492" width="62" height="26" rx="5" fill="#0284c7"/>
+    <text x="556" y="510" text-anchor="middle" class="pin">N IN</text>
+
+    <!-- Right OUTPUT Terminals -->
+    <rect x="803" y="407" width="62" height="26" rx="5" fill="#ea580c"/>
+    <text x="834" y="425" text-anchor="middle" class="pin">L OUT</text>
+
+    <rect x="803" y="492" width="62" height="26" rx="5" fill="#0284c7"/>
+    <text x="834" y="510" text-anchor="middle" class="pin">N OUT</text>
+
+    <!-- Center Physical Button & LED Graphic -->
+    <rect x="615" y="406" width="160" height="114" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <circle cx="670" cy="450" r="18" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <text x="670" y="454" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">ปุ่มกด</text>
+    <circle cx="732" cy="450" r="10" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <text x="732" y="476" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">LED สถานะ</text>
+    <text x="695" y="502" text-anchor="middle" font-size="11" fill="#334155">กดเปิด-ปิดหน้างานได้ทันที</text>
+
+    <!-- App Settings Reminder -->
+    <rect x="543" y="534" width="304" height="46" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="695" y="553" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">ตั้งค่าในแอป eWeLink (สำคัญมาก):</text>
+    <text x="695" y="571" text-anchor="middle" font-size="11.5" fill="#1e3a8a">Power-on State = OFF  |  Inching (ปิดเอง) = 15–30 นาที</text>
+  </g>
+
+  <!-- Component 3: 1-inch Solenoid Valve AC 220V -->
+  <g filter="url(#shadow)">
+    <rect x="1175" y="315" width="365" height="290" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>
+    <rect x="1175" y="315" width="365" height="38" rx="12" fill="#0369a1"/>
+    <rect x="1175" y="338" width="365" height="15" fill="#0369a1"/>
+    <text x="1357" y="340" text-anchor="middle" class="box-title">โซลีนอยด์วาล์ว 1 นิ้ว (AC 220 V)</text>
+    <text x="1357" y="372" text-anchor="middle" class="label" fill="#0369a1">ขนาด DN25 แบบปกติปิด (Normally Closed: NC)</text>
+
+    <!-- Left Coil Input Badges -->
+    <rect x="1175" y="407" width="76" height="26" rx="5" fill="#ea580c"/>
+    <text x="1213" y="425" text-anchor="middle" class="pin">คอยล์ 1</text>
+
+    <rect x="1175" y="492" width="76" height="26" rx="5" fill="#0284c7"/>
+    <text x="1213" y="510" text-anchor="middle" class="pin">คอยล์ 2</text>
+
+    <!-- Bottom PE Badge -->
+    <rect x="1325" y="582" width="80" height="24" rx="4" fill="#15803d"/>
+    <text x="1365" y="599" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ขั้วดิน PE</text>
+
+    <!-- Solenoid Valve Graphic -->
+    <!-- Black Electromagnetic Coil -->
+    <rect x="1335" y="395" width="90" height="58" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+    <text x="1380" y="421" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">คอยล์ 220V</text>
+    <text x="1380" y="439" text-anchor="middle" font-size="10.5" fill="#fde047">ร้อนได้ตอนเปิด</text>
+    <!-- Valve Plunger Stem -->
+    <rect x="1370" y="453" width="20" height="18" fill="#64748b"/>
+    <!-- Brass Valve Body -->
+    <rect x="1295" y="471" width="170" height="32" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+    <text x="1380" y="492" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">ทิศทางน้ำ  ━━►</text>
+
+    <!-- Water Pipe Flow Note -->
+    <line x1="1265" y1="524" x2="1495" y2="524" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <text x="1380" y="542" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">ท่อ 1" เข้า (ติดกรอง+ยูเนียน) → แปลงปลูก</text>
+
+    <!-- Pressure Warning Pill -->
+    <rect x="1200" y="550" width="320" height="26" rx="5" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="1360" y="567" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">น้ำถังตั้งต่ำ ต้องใช้รุ่น "0 บาร์ (Direct-Acting)"</text>
+  </g>
+
+  <!-- ==================== Bottom 4 Key Rules Strip ==================== -->
+  <rect x="30" y="776" width="1540" height="178" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="776" width="1540" height="34" rx="12" fill="#fef2f2"/>
+  <rect x="30" y="796" width="1540" height="14" fill="#fef2f2"/>
+  <text x="50" y="799" class="warn-title">4 จุดสำคัญที่ต้องเช็กก่อนใช้งานจริง (ช่วยให้ระบบนิ่ง ปลอดภัย และใช้งานได้นาน)</text>
+
+  <!-- Card 1 -->
+  <rect x="50" y="822" width="355" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="66" y="844" class="label" fill="#b91c1c">1. ความปลอดภัยไฟบ้าน 220 V</text>
+  <text x="66" y="866" class="warn-text">• ต้องมีเบรกเกอร์กันดูด RCBO 30mA ก่อนเข้า Sonoff</text>
+  <text x="66" y="888" class="warn-text">• Sonoff ไม่กันน้ำ ต้องเก็บในกล่อง IP65 เสมอ</text>
+  <text x="66" y="910" class="warn-text">• เช็กฝั่ง INPUT / OUTPUT ให้ถูก ห้ามต่อสลับ</text>
+
+  <!-- Card 2 -->
+  <rect x="425" y="822" width="355" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="441" y="844" class="label" fill="#1d4ed8">2. ตั้งค่าแอป eWeLink ให้ปลอดภัย</text>
+  <text x="441" y="866" class="warn-text">• ตั้ง Power-on State = OFF (กันไฟดับแล้วน้ำไหลเอง)</text>
+  <text x="441" y="888" class="warn-text">• เปิด Inching Mode ปิดเองทุก 15–30 นาที</text>
+  <text x="441" y="910" class="warn-text">• เชื่อมต่อผ่าน Wi-Fi 2.4 GHz เท่านั้น</text>
+
+  <!-- Card 3 -->
+  <rect x="800" y="822" width="355" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="816" y="844" class="label" fill="#b45309">3. ข้อควรระวังของโซลีนอยด์วาล์ว</text>
+  <text x="816" y="866" class="warn-text">• ห้ามเปิดค้างต่อเนื่องหลายชม. (คอยล์ร้อน/ไหม้ได้)</text>
+  <text x="816" y="888" class="warn-text">• น้ำถังแรงดันต่ำ ต้องเลือกรุ่น 0 บาร์ (Direct-Acting)</text>
+  <text x="816" y="910" class="warn-text">• ใส่ RC Snubber คร่อมขาออกกัน Sonoff รีบูต</text>
+
+  <!-- Card 4 -->
+  <rect x="1175" y="822" width="375" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="1191" y="844" class="label" fill="#0369a1">4. ติดตั้งท่อน้ำ 1 นิ้วให้ถูกวิธี</text>
+  <text x="1191" y="866" class="warn-text">• ดูลูกศรทิศทางน้ำบนตัววาล์ว ห้ามติดกลับด้าน</text>
+  <text x="1191" y="888" class="warn-text">• ต้องติดตะแกรงกรอง 1" หน้าวาล์วกันเศษติดแผ่นยาง</text>
+  <text x="1191" y="910" class="warn-text">• ใส่ยูเนียน 1" หัว-ท้าย เผื่อถอดล้างได้ง่าย</text>
+</svg>
